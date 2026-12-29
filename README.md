@@ -167,53 +167,6 @@ To ensure numerical convergence with the switching controller and photovoltaic d
 .options reltol=0.01 abstol=1e-9 vntol=1e-4 gmin=1e-10 cshunt=1e-13 method=gear
 ```
 
-### LTspice Testbench Configuration *(Values Used for Verification Plots)*
-
-The table below documents the exact component values and digital setpoint equivalents configured in the LTspice testbench for the simulation waveforms below:
-
-| Parameter / Component | Testbench Value | Resulting Operating Point |
-|---|---|---|
-| Input Supply (`Vin`) / Battery Bus (`V_BAT`) | $24\text{ V}$ / $20\text{ V}$ ($R_{\text{ser}} = 50\text{ m}\Omega$) | Buck/Boost transition & charging test |
-| Feedback Divider (`RfTOP` / `RfBOT`) | $88.7\text{ k}\Omega$ / $2\text{ k}\Omega$ | CV ceiling $V_{\text{out,CV}} = 36.28\text{ V}$ |
-| CC Reference (`V1`, emulating MCU DAC) | $1.0\text{ V}$ | CC current limit $I_{\text{limit}} \approx 3.33\text{ A}$ |
-| Current-Sense Stage (`R12`, `R14`/`R16`, `R15`) | $5\text{ m}\Omega$, $100\text{ }\Omega$, $6\text{ k}\Omega$ | $G_{\text{CSA}} = 60\text{ V/V}$, $S_I = 0.30\text{ V/A}$ ($3.0\text{ V}$ at $10\text{ A}$) |
-| Power Inductor (`L1`) & Peak Shunt (`R11`) | $6.8\text{ }\mu\text{H}$ / $5\text{ m}\Omega$ | Peak current limit $I_{L,\text{peak,max}} = 20\text{ A}$ |
-| Switching Frequency (`R4` on `RT_SYNC`) | $43.1\text{ k}\Omega$ | $f_{\text{sw}} \approx 300\text{ kHz}$ |
-| Input UVLO Divider (`R7` / `R8`) | $249\text{ k}\Omega$ / $93.1\text{ k}\Omega$ | $V_{\text{IN,UVLO}} \approx 4.48\text{ V}$ |
-| Simulated External Discharge Load (`I1`) | $0\text{ A} \to 2\text{ A}$ pulse at `8.5 ms` | Verifies zero reverse leakage when `M5`/`M6` are open |
-
-### Signal Legend for Simulation Plots
-
-To clarify auto-generated LTspice node labels and probe polarities shown in the waveforms below:
-
-| Plot Trace | Circuit Signal / Meaning |
-|---|---|
-| `V(out)` / `V(bat_plus)` | Converter output rail (before isolation switch) / Shared battery bus (`20 V` nominal) |
-| `V(fb)` | `LM5176` feedback pin (regulated at $0.80\text{ V}$ during both CV and CC operation) |
-| `I(R12)` & `I(L1)` | Output charging current & inductor current *(plotted with negative sign due to right-to-left component orientation in LTspice; e.g., $-4\text{ A}$ corresponds to $+4\text{ A}$ flowing into `BAT_PLUS`)* |
-| `I(I1)` | External controlled discharging section current (`2 A` pulse starting at `8.5 ms`) |
-| `V(n026)` | Logic disable signal `Vin1` driving `U4` (`T2N7002AK`), pulling `LM5176` `EN` low at `7.0 ms` (`0 V` $\to$ `5 V`) |
-| `V(n001)` | Anode (`A`) voltage of the `VOM1271` internal IR LED (after `R20 = 100 Ω`), showing $V_F \approx 1.3\text{ V}$ while `V_GPIO2 = 3.3 V` is active (`1.5 ms` – `7.5 ms`) |
-| `V(N004,N011)` | Isolated differential gate-source voltage ($V_{\text{GS}}$) across back-to-back MOSFETs `M5`/`M6` (`VOM1271` `OUTP`–`OUTM`) |
-
-### Verified Simulation Results & Waveforms
-
-#### 1. Full Operating Sequence: Startup $\to$ Charging $\to$ Disable $\to$ Isolated Discharge (`0 – 12 ms`)
-![Full Operating Sequence](docs/sim_full_sequence.png)
-- **0 – 1.5 ms:** Soft-start ramp of `V(out)` to the unloaded CV ceiling ($\approx 36.3\text{ V}$), isolated from the `20 V` battery bus.
-- **1.5 – 7.0 ms:** `V_GPIO2` activates `VOM1271` (`V(n001) ≈ 1.3 V`). Once `M5`/`M6` cross their gate threshold around `3.4 ms`, `V(out)` matches `V(bat_plus)` (`20 V`) and the CC loop regulates charging current (`I(R12)`).
-- **7.0 – 12 ms:** `Vin1` (`V(n026)`) disables `LM5176` at `7.0 ms` (`I(R12)` drops cleanly to `0 A`), `VOM1271` opens the bus at `7.5 ms`, and the external `2 A` discharge pulse (`I(I1)`) at `8.5 ms` draws current solely from `V_BAT`.
-
-#### 2. Feedback Regulation (`V(fb)`), Inductor Current (`I(L1)`), and CC Loop Behavior
-![Feedback and Inductor Waveforms](docs/sim_loop_and_inductor.png)
-- `V(fb)` locks cleanly to **$0.80\text{ V}$** during both unloaded CV operation (`0.8 – 3.4 ms`) and active CC charging (`4.0 – 7.0 ms`), confirming proper diode OR-ing handover from the `LT1638` error amplifier.
-- After `LM5176` is disabled at `7.0 ms`, `V(fb)` settles to the passive divider value ($20\text{ V} \cdot \frac{2\text{ k}\Omega}{90.7\text{ k}\Omega} \approx 0.44\text{ V}$) with `I(L1) = 0 A`.
-
-#### 3. Bidirectional Isolation Gate Drive (`VOM1271`) & Zero-Leakage Discharge Verification
-![Isolation Switching and Discharge Verification](docs/sim_isolation_discharge.png)
-- `V(N004,N011)` demonstrates realistic photovoltaic gate charging of `M5`/`M6`: a gradual ramp through the $\approx 4.5\text{ V}$ Miller plateau (`3.4 – 4.0 ms`) up to $\approx 8.7\text{ V}$ full enhancement, followed by rapid integrated turn-off back to `0 V` at `7.5 ms`.
-- During the `2 A` external discharge pulse (`8.5 – 12 ms`), `I(R12)` remains strictly at **`0 A`**, verifying complete galvanic/bidirectional isolation of the charging stage.
-
 ### Key Engineering Observations & Planned Improvements
 
 - **Turn-On Inrush Mitigation:** Closing `M5`/`M6` while `V(out)` is pre-charged to `36.3 V` against a `20 V` battery causes a brief `~19.5 A` capacitive spike (`3.5 – 3.9 ms`). In the target system, the MCU will avoid this by pre-matching `V(out)` to the measured battery voltage via the I2C digipots prior to closing `M5`/`M6`, or by closing `M5`/`M6` first and then starting `LM5176` via `EN` soft-start.
