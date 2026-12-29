@@ -42,7 +42,7 @@ While co-developing the converter stage with one teammate from the research club
 | Output Voltage ($V_{\text{out}}$) | 0 V – 35.2 V | **0.8 V – 35.2 V** (CV) / **0 V** (isolated) | Fixed $R_{\text{fTOP}} = 88.7\text{ k}\Omega$ + programmable I2C digipots on `RfBOT`; `0.8 V` minimum due to LM5176 $V_{\text{REF}}$; true `0 V` at bus via output disconnect |
 | Output Current ($I_{\text{out}}$) | 0 A – 10 A (6 A min. acceptable) | **0 A** (isolated) / CC up to **10 A** | High-side CSA scaled to fit 3.3 V MCU DAC range; low-mA CC floor limited by CSA offset |
 | Continuous Output Power | $\ge 80\text{ W}$ | $\ge 80\text{ W}$ | Peak inductor current limit sized for full power down to $V_{\text{in,min}} = 5\text{ V}$ |
-| Efficiency ($\eta$) | $> 80\%$ | $> 85\%\text{–}94\%$ (mode-dependent) | Low-$R_{\text{DS(on)}}$ MOSFETs ($4.5\text{ m}\Omega$) |
+| Efficiency ($\eta$) | $> 80\%$ | $> 85\%\text{–}94\%$ (mode-dependent) | Low-R_DS(on) MOSFETs ($4.5\text{ m}\Omega$) |
 | Switching Frequency ($f_{\text{sw}}$) | Fixed frequency | Set via `RT_SYNC` resistor | Tunable per LM5176 datasheet ($\sim 300\text{ kHz}$ in testbench) |
 | Digital Control & Logic | 3.3 V MCU interface | **DAC** (CC limit), **I2C** (multi-digipot `RfBOT` network), **2–3× GPIO** (`EN` & isolation) | Exact GPIO count (2–3 lines) to be finalized with the firmware team |
 
