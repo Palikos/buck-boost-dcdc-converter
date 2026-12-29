@@ -217,7 +217,6 @@ To clarify auto-generated LTspice node labels and probe polarities shown in the 
 ### Key Engineering Observations & Planned Improvements
 
 - **Turn-On Inrush Mitigation:** Closing `M5`/`M6` while `V(out)` is pre-charged to `36.3 V` against a `20 V` battery causes a brief `~19.5 A` capacitive spike (`3.5 – 3.9 ms`). In the target system, the MCU will avoid this by pre-matching `V(out)` to the measured battery voltage via the I2C digipots prior to closing `M5`/`M6`, or by closing `M5`/`M6` first and then starting `LM5176` via `EN` soft-start.
-- **CC Loop Compensation Tuning:** In the baseline testbench (`4.0 – 7.0 ms`), `I(R12)` settles gradually toward the `3.33 A` limit with mild low-frequency ripple due to phase lag between the `LT6105` output RC filter (`C18 = 47 nF`) and the `LT1638` integrator (`R17`/`C17`). Reducing `C18` and increasing `R18` will improve phase margin and transient settling speed prior to PCB freeze.
 
 ## 7. References
 
