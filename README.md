@@ -190,7 +190,8 @@ The table below documents the exact component values and digital setpoint equiva
 4. **Isolated Battery Discharging Verification (`I1`):** Applied a $2\text{ A}$ discharge current pulse on `BAT_PLUS` at `8.5 ms` (after disabling `LM5176` at `7 ms` and opening `M5`/`M6` at `7.5 ms`) to verify that an external discharging section can draw current from `V_BAT` while the charging converter remains completely isolated with zero reverse leakage.
 
 <!-- Replace placeholders below with exported white-background LTspice PNG waveforms -->
-*`![Startup and Charging Waveforms](docs/sim_startup_charging.png)`*
+<img width="1916" height="920" alt="image" src="https://github.com/user-attachments/assets/84710e3e-4c18-4593-926a-24f98c552b02" />
+
 *`![Isolation Switching and Discharge Verification](docs/sim_isolation_discharge.png)`*
 
 ## 7. References
