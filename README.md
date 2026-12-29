@@ -42,7 +42,7 @@ While co-developing the converter stage with one teammate from the research club
 | Output Voltage ($V_{\text{out}}$) | 0 V – 35.2 V | **0.8 V – 35.2 V** (CV) / **0 V** (isolated) | Hardware CV ceiling set to $36.28\text{ V}$ (programmable via multiple I2C digipots on `RfBOT`); `0.8 V` minimum due to LM5176 $V_{\text{REF}}$; true `0 V` at bus via output disconnect |
 | Output Current ($I_{\text{out}}$) | 0 A – 10 A (6 A min. acceptable) | **0 A** (isolated) / CC up to **10 A** | `0.30 V/A` current sense scaling ($3.0\text{ V}$ at $10\text{ A}$), set via MCU DAC; low-mA CC floor limited by CSA offset |
 | Continuous Output Power | $\ge 80\text{ W}$ | $\ge 80\text{ W}$ (up to $\sim 200\text{ W}$ at higher $V_{\text{in}}$) | Peak inductor current limit set to $20\text{ A}$ via $5\text{ m}\Omega$ shunt |
-| Efficiency ($\eta$) | $> 80\%$ | $> 85\%\text{–}94\%$ (mode-dependent) | Low-$R_{\text{DS(on)}}$ MOSFETs ($4.5\text{ m}\Omega$) |
+| Efficiency ($\eta$) | $> 80\%$ | $> 85\%\text{–}94\%$ (mode-dependent) | Low-R_DS(on) MOSFETs ($4.5\text{ m}\Omega$) |
 | Switching Frequency ($f_{\text{sw}}$) | Fixed frequency | $\approx 300\text{ kHz}$ | Set via $R_4 = 43.1\text{ k}\Omega$ on `RT_SYNC` |
 | Digital Control & Logic | 3.3 V MCU interface | **DAC** (CC limit), **I2C** (multi-digipot `RfBOT` network), **2–3× GPIO** (`EN` & isolation) | Exact GPIO count (2–3 lines) to be finalized with the firmware team |
 
