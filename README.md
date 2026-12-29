@@ -14,7 +14,7 @@
 | Industry Partner | LED Labs (Kraków, Poland) |
 | System Role | CC/CV Battery Charging Stage with Active Bus Isolation (for Dual Charge/Discharge Cell Testing Systems) |
 | Power Topology | 4-Switch Synchronous Buck-Boost (CC/CV Regulation) |
-| Main Power Controller | Texas Instruments LM5176 (Wide-$V_{\text{IN}}$ Buck-Boost Controller) |
+| Main Power Controller | Texas Instruments LM5176 (Wide-IN Buck-Boost Controller) |
 | Digital Control Interface | Host Microcontroller (3.3 V logic: DAC for CC limit, I2C multi-stage digital potentiometers for CV `FB` control, 2–3× GPIO for enable & bus isolation) |
 | EDA & Simulation Tools | LTspice (custom symbols built from vendor SPICE netlists), KiCad |
 | Project Status | Simulation Verified (PCB Layout Ongoing) |
