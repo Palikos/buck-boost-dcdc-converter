@@ -49,7 +49,7 @@ While co-developing the converter stage with one teammate from the research club
 ### Project Milestones
 
 - [x] System specification & power-stage sizing based on the TI LM5176 datasheet typical application.
-- [x] Creation of custom LTspice symbols from vendor SPICE netlists (`LM5176`, `VOM1271`, `FDB045AN08A0`, `T2N7002AK`, `RB218T150NZ`).
+- [x] Creation of custom LTspice symbols from vendor SPICE netlists (`LM5176`, `VOM1271`).
 - [x] Full schematic capture including external CC/CV loop (`LT6105` + `LT1638`) and back-to-back bus isolation (`VOM1271`).
 - [x] LTspice transient verification (`startup`, logic enable gating, isolation switching, and isolated discharge).
 - [ ] Integration of multi-stage I2C digital potentiometer network on `RfBOT` & 4-layer PCB layout (minimizing switching hot loops, Kelvin sensing for `R11`/`R12`, thermal vias).
