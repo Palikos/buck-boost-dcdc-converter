@@ -254,7 +254,7 @@ All three operating regions were verified under continuous $80\text{–}93\text{
 ### 6.6 Engineering Conclusions & Firmware Integration Guidelines
 
 - **Turn-On Inrush Mitigation:** Closing `M5`/`M6` while `V(out)` is pre-charged `2.4–3.1 V` above `V_BAT` still produces a brief (`< 0.3 ms`) capacitive/inductive surge (`~11–20 A`). In the final system, the host MCU will eliminate this by pre-matching `V(out)` closely to the measured cell voltage via the I2C digipots before closing `M5`/`M6` (or by closing `M5`/`M6` first and ramping up via `EN` soft-start).
-- **Dynamic Startup Timing for Firmware:** Because output capacitor pre-charge time depends on both $V_{\text{in}}$ and target $V_{\text{out}}$ (longest during deep Boost startup), the firmware should **not** rely on a short fixed delay before closing `M5`/`M6`. Instead, the MCU should scale the wait window based on $V_{\text{in}}$/$V_{\text{out}}$ and verify **`PGOOD`** (or ADC `V(out)`) before engaging the `VOM1271` isolation switch.
+- **Soft-Start Synchronization (`PGOOD` Gating):** Because `C9 = 33 nF` fixes the unloaded soft-start ramp to $t_{\text{SS}} \approx 5.3\text{ ms}$ across all operating modes, the firmware simply needs to wait until the ramp completes — ideally by checking the `LM5176` **`PGOOD`** pin (or ADC `V(out)` readout) — before driving `VOM1271` to close `M5`/`M6`.
 
 ## 7. References
 
