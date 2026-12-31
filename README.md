@@ -217,11 +217,11 @@ All three operating regions were verified under continuous $80\text{–}93\text{
 #### Test 1: Buck Mode ($32\text{ V} \to 12\text{ V}$, $I_{\text{CC}} = 6.67\text{ A}$, $80\text{ W}$)
 
 - **Plot A — Startup & CC/CV Regulation (`0 – 9 ms`):**
-  ![Buck Mode Overview](docs/sim_buck_overview.png)
+  ![Buck Mode Overview](docs/BUCK_V_I.png)
   `V(out)` ramps linearly under `C9 = 33 nF` soft-start to the unloaded CV setpoint ($14.7\text{ V}$, `V(fb) = 0.80 V`). Once `M5`/`M6` close (`~6.3 ms`), `U3` (`V(n009)`) drops from `3.3 V` to `~0.67 V`, pulling `COMP` (`V(n002)`) to `~1.22 V` and locking charging current `-I(R12)` cleanly at the exact **`6.67 A`** target (`6.7 – 9.0 ms`) with `V(fb)` steady at `~0.67 V` (zero OVP tripping).
 
 - **Plot B — Zoomed Switching Waveforms (`7.55 – 8.15 ms`):**
-  ![Buck Mode Switching](docs/sim_buck_switching.png)
+  ![Buck Mode Switching](docs/BUCK_SW.png)
   Confirms textbook step-down operation: `V(sw1)` switches cleanly at `~300 kHz`, `V(sw2)` remains a flat DC rail at `~12.5 V` (`M4` continuously ON), and `-I(L1)` exhibits a uniform triangular waveform centered on `6.67 A`.
 
 #### Test 2: Buck-Boost Mode ($24\text{ V} \to 24\text{ V}$, $I_{\text{CC}} = 3.33\text{ A}$, $80\text{ W}$) & Bidirectional Isolation
@@ -241,11 +241,11 @@ All three operating regions were verified under continuous $80\text{–}93\text{
 #### Test 3: Boost Mode ($12\text{ V} \to 28\text{ V}$, $I_{\text{CC}} = 3.33\text{ A}$, $93\text{ W}$)
 
 - **Plot A — Boost Startup & CC Regulation (`0 – 9 ms`):**
-  ![Boost Mode Overview](docs/sim_boost_overview.png)
+  ![Boost Mode Overview](docs/BOOST_V_I.png)
   With `C9 = 33 nF`, `V(out)` ramps smoothly all the way to $31.2\text{ V}$ without hitting current limit or hiccup. After bus connection (`~6.3 ms`), `U3` (`V(n009) ≈ 1.95 V`) smoothly clamps `COMP` (`V(n002) ≈ 2.45 V`), keeping `V(fb)` flat at `~0.74 V` and regulating average charging current `-I(R12)` to **`~3.35 A`** (`~94 W`). *(The steady-state ripple band on `-I(R12)` is normal $300\text{ kHz}$ Boost switching ripple shared between `C_out` and the low-ESR `50 mΩ` battery model.)*
 
 - **Plot B — Automatic Buck $\to$ Buck-Boost $\to$ Boost Transition (`0 – 9 ms`):**
-  ![Boost Mode Switching Transitions](docs/sim_boost_switching.png)
+  ![Boost Mode Switching Transitions](docs/BOOST_SW.png)
   Captures all three operating regions seamlessly during a single Boost startup as `V(out)` rises from `0 V` to `31.2 V` with $V_{\text{in}} = 12\text{ V}$:
   1. **`0.55 – 1.8 ms` ($V_{\text{out}} < V_{\text{in}}$):** starts in **Buck** mode (`V(sw1)` switching, `V(sw2)` tracking `V(out)`).
   2. **`1.8 – 2.4 ms` ($V_{\text{out}} \approx V_{\text{in}}$):** transitions smoothly through 4-switch **Buck-Boost** (both `SW1` and `SW2` switching).
