@@ -163,7 +163,7 @@ $$P_{\text{cond,iso}} = 2 \cdot I_{\text{out}}^2 \cdot R_{\text{DS(on)}}$$
 
 Because the core controller and isolated photovoltaic driver were unavailable in the default LTspice library, I imported vendor `.lib`/`.sub` netlists and created custom `.asy` symbols for **`LM5176_TRANS`** (Texas Instruments) and **`VOM1271`** (Vishay).
 
-![LTspice Verification Schematic](docs/ltspice_schematic.png)
+![LTspice Verification Schematic](docs/LT_SPICE_BUCK-BOOST.png)
 
 To ensure accurate convergence without introducing artificial high-frequency oscillations into the micropower `LT1638` macromodel (which occurred when `cshunt=1e-13` added parasitic capacitance to its high-impedance internal nodes), the SPICE directives were set to:
 ```spice
