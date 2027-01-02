@@ -43,16 +43,6 @@ While co-developing the converter stage with one teammate from the research club
 | Switching Frequency ($f_{\text{sw}}$) | Fixed frequency | Set via `RT_SYNC` resistor | Tunable per LM5176 datasheet ($\sim 300\text{ kHz}$ in testbench) |
 | Digital Control & Logic | 3.3 V MCU interface | **DAC** (CC limit), **I2C** (multi-digipot `RfBOT` network), **2–3× GPIO** (`EN` & isolation) | Exact GPIO count (2–3 lines) to be finalized with the firmware team |
 
-### Project Milestones
-
-- [x] System specification & power-stage sizing based on the TI LM5176 datasheet typical application.
-- [x] Creation of custom LTspice symbols from vendor SPICE netlists (`LM5176_TRANS`, `VOM1271`).
-- [x] Full schematic capture including external CC/CV loop (`LT6105` + `LT1638`) and back-to-back bus isolation (`VOM1271`).
-- [x] Iterative CC loop & power-stage refinement (`COMP` pull-down architecture, `3.3 V` anti-windup, DCM via `R5`, `C9 = 33 nF` soft-start for Boost startup).
-- [x] Multi-mode LTspice verification (Buck, Buck-Boost, Boost, seamless mode transitions, photovoltaic isolation, and zero-leakage discharge).
-- [ ] Integration of multi-stage I2C digital potentiometer network on `RfBOT` & 4-layer PCB layout (minimizing switching hot loops, Kelvin sensing for `R11`/`R12`, thermal vias).
-- [ ] Firmware startup sequencing (`PGOOD` / ADC output pre-matching before closing `M5`/`M6`), hardware bring-up, efficiency sweep, and thermal characterization.
-
 ## 4. System Architecture
 
 ```mermaid
